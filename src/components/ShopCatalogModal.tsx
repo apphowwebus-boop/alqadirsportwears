@@ -15,6 +15,7 @@ import {
   ALL_PRODUCTS,
   ApparelProduct,
   MAIN_CATEGORIES,
+  SUB_CATEGORIES,
   SwatchColor,
   getColorForItem,
   getProductById,
@@ -153,7 +154,7 @@ export function ShopCatalogModal({
       ? activeSubCat.description
       : activeMainCat
       ? activeMainCat.description
-      : 'Browse all 5 categories and 25 sub-categories from the left sidebar.';
+      : `Browse all ${MAIN_CATEGORIES.length} categories and ${SUB_CATEGORIES.length} sub-categories from the left sidebar.`;
 
   const hasActiveFilter =
     specialFilter !== 'all' ||
@@ -576,9 +577,13 @@ export function ShopCatalogModal({
                       </button>
                     )}
 
-                    {/* Transparent PNG Studio Frame — clicking opens Product Detail */}
+                    {/* Product Studio Frame — solid pure white for gloves/safety/leather, studio tint for apparel */}
                     <div
-                      className={`relative flex h-[155px] sm:h-[230px] items-center justify-center bg-[#f4f3f0] p-2.5 sm:p-4 overflow-hidden ${
+                      className={`relative flex h-[155px] sm:h-[230px] items-center justify-center p-2.5 sm:p-4 overflow-hidden ${
+                        ['sports-gloves', 'safety-gears', 'leather-goods', 'boxing-mma-gloves', 'leather-fashion-gloves'].includes(product.mainCategoryId)
+                          ? 'bg-white'
+                          : 'bg-[#f4f3f0]'
+                      } ${
                         isLocked ? 'blur-[7px] select-none pointer-events-none' : ''
                       }`}
                     >

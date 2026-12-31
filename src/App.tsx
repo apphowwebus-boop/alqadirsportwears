@@ -10,6 +10,7 @@ import { ExtendedShowcaseSections } from './components/ExtendedShowcaseSections'
 import { HomeMultiPartStudio } from './components/HomeMultiPartStudio';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProductGallerySection } from './components/ProductGallerySection';
+import { GlovesLeatherBand } from './components/GlovesLeatherBand';
 import {
   CameraFocusMode,
   RealisticTryOnStage,
@@ -738,7 +739,13 @@ export default function App() {
         isUnlocked={true}
       />
 
-      {/* BELOW HERO: 5 SHOP-MENU MATCHED SCROLL CHAPTERS (1 featured product each + Open Full Category) */}
+      {/* SINGLE SCROLL-LOCKED SECTION: 5 New Categories (5 scrolls, dynamic themes & white product boxes) */}
+      <GlovesLeatherBand
+        onOpenCategory={handleSelectCategory}
+        onOpenProduct={(product) => setInspectedProduct(product)}
+      />
+
+      {/* BELOW HERO: 5 ORIGINAL SHOP-MENU MATCHED SCROLL CHAPTERS (untouched) */}
       <ProductGallerySection
         thumbnails={thumbnails}
         selectedColors={selectedColors}

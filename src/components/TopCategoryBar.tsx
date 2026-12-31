@@ -363,7 +363,7 @@ export function TopCategoryBar({
                   Browse Complete Catalog →
                 </button>
               </div>
-              <div className="grid grid-cols-5 gap-6">
+              <div className="grid grid-cols-5 gap-x-6 gap-y-7 max-h-[65vh] overflow-y-auto pr-1">
                 {MAIN_CATEGORIES.map((mainCat) => {
                   const subs = getSubCategoriesForMain(mainCat.id);
                   const isMainActive = selectedMainCategoryId === mainCat.id;
@@ -424,7 +424,7 @@ export function TopCategoryBar({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search bomber, denim, leather, sports bra, yoga leggings, baseball, soccer, varsity..."
+                placeholder="Search jackets, sports gloves, boxing, MMA, safety gears, leather goods, driving gloves..."
                 className="flex-1 bg-transparent text-sm text-[#0f1012] placeholder:text-zinc-400 focus:outline-none"
               />
               {searchQuery && (

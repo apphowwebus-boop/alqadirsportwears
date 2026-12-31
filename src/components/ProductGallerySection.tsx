@@ -19,13 +19,13 @@ interface ProductGallerySectionProps {
   onCustomizeProduct: (product: ApparelProduct) => void;
 }
 
-const CHAPTER_THEMES: VfxThemeKind[] = [
-  'orbital',   // 01 JACKETS (6 sub-categories: 3D Orbital Carousel)
-  'filmstrip', // 02 CASUAL WEAR (9 sub-categories: Swiss Archway Lookbook)
-  'coverflow', // 03 FITNESS APPAREL (10 Real Working Gym Bra + Legging Model Looks)
-  'velocity',  // 04 SPORTSWEAR (3 sub-categories: Diagonal Velocity Tunnel)
-  'prism',     // 05 READY TO SHIP (2 sub-categories: Architectural Drafting Scissor)
-];
+const ORIGINAL_CHAPTER_THEME_BY_ID: Record<string, VfxThemeKind> = {
+  jackets: 'orbital',
+  'casual-wear': 'filmstrip',
+  'fitness-apparel': 'coverflow',
+  sportswear: 'velocity',
+  'ready-to-ship': 'prism',
+};
 
 export function ProductGallerySection({
   thumbnails,
@@ -36,24 +36,27 @@ export function ProductGallerySection({
 }: ProductGallerySectionProps) {
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
-  const [chapterProgresses, setChapterProgresses] = useState<number[]>(() =>
-    MAIN_CATEGORIES.map(() => 0)
-  );
 
-  // Each category carries 1 representative product per Sub-Category inside that Shop Menu category
+  // Only the 5 original full-scroll chapters (new 5 categories live in the single GlovesLeatherBand above)
   const divisionsData = useMemo(
     () =>
-      MAIN_CATEGORIES.map((category, idx) => {
-        const subItems = getSubCategoryShowcaseItems(category.id);
-        const totalCategoryCount = getProductsForMainCategory(category.id).length;
-        return {
-          category,
-          theme: CHAPTER_THEMES[idx] ?? 'orbital',
-          subItems,
-          totalCategoryCount,
-        };
-      }),
+      MAIN_CATEGORIES.filter((cat) => cat.id in ORIGINAL_CHAPTER_THEME_BY_ID).map(
+        (category) => {
+          const subItems = getSubCategoryShowcaseItems(category.id);
+          const totalCategoryCount = getProductsForMainCategory(category.id).length;
+          return {
+            category,
+            theme: ORIGINAL_CHAPTER_THEME_BY_ID[category.id] ?? 'orbital',
+            subItems,
+            totalCategoryCount,
+          };
+        }
+      ),
     []
+  );
+
+  const [chapterProgresses, setChapterProgresses] = useState<number[]>(() =>
+    divisionsData.map(() => 0)
   );
 
   const targetProgressesRef = useRef<number[]>(MAIN_CATEGORIES.map(() => 0));

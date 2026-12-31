@@ -4629,20 +4629,149 @@ export const EXTENDED_PRODUCTS: ApparelProduct[] = [
   },
 ];
 
-// Combined product list across Hero + 53 Storefront Catalog + 38 Exclusive Extended Showcase Products
+// ============================================================
+// 30 NEW GLOVES, SAFETY GEARS, LEATHER GOODS & COMBAT GEAR PRODUCTS
+// (6 products per category across 5 new divisions)
+// ============================================================
+const GLOVE_DEFAULT_SWATCH: SwatchColor[] = [
+  { id: 'original', name: 'Original Finish', hex: '#1f2328', targetHue: 215, targetSat: 0.08, lightnessGain: 1.0, isNeutral: 'dark' },
+];
+
+const mkGear = (
+  id: string,
+  name: string,
+  subtitle: string,
+  fabricSpec: string,
+  price: number,
+  moq: string,
+  mainCategoryId: string,
+  subCategoryId: string,
+  imgKey: string,
+  fit: FitAudience = 'Unisex'
+): ApparelProduct => ({
+  id,
+  name,
+  subtitle,
+  fit,
+  fabricSpec,
+  price,
+  moq,
+  defaultColorId: 'original',
+  colors: GLOVE_DEFAULT_SWATCH,
+  mainCategoryId,
+  subCategoryId,
+  productCrop: {
+    sheetUrl: `/assets/products/gp_${imgKey}.webp`,
+    rect: FULL_RECT,
+    sourceTone: 'black',
+    recolorDefault: false,
+    logoPlacement: { x: 0.5, y: 0.5, width: 0.14 },
+  },
+});
+
+export const GLOVES_AND_LEATHER_PRODUCTS: ApparelProduct[] = [
+  // 06. SPORTS GLOVES (6)
+  mkGear('sg-goalkeeper-pro-black', 'Stealth Goalkeeper Gloves', '4mm Contact Latex Palm · Negative Cut', 'German 4mm Latex + Breathable Neoprene Backhand', 18, 'MOQ 25 pairs', 'sports-gloves', 'goalkeeper-gloves', 'sg_goalkeeper_01'),
+  mkGear('sg-goalkeeper-ivory-gold', 'Elite Force Goalkeeper Gloves', 'Finger-Save Spine · Ivory/Black/Gold', '4mm Super-Soft Latex + Elastic Double Wrist Wrap', 20, 'MOQ 25 pairs', 'sports-gloves', 'goalkeeper-gloves', 'sg_goalkeeper_02'),
+  mkGear('sg-cycling-half-finger', 'Aero Pro Cycling Gloves', 'Gel-Padded Palm · Pull Tabs', '4-Way Lycra Back + Clarino Suede Gel Palm', 9, 'MOQ 50 pairs', 'sports-gloves', 'cycling-gloves', 'sg_cycling_01'),
+  mkGear('sg-fitness-pink-training', 'Sculpt Grip Fitness Gloves', 'Half-Finger Padded Weightlifting', 'Breathable Mesh + Anti-Slip Microfiber Palm', 8, 'MOQ 50 pairs', 'sports-gloves', 'fitness-gloves', 'sg_fitness_01', "Women's"),
+  mkGear('sg-baseball-fielders-mitt', 'Pro Heritage Batting Gloves', 'Cabretta Palm · Breathable Back', 'AAA Cabretta Leather + Perforated Knuckle Zones', 14, 'MOQ 30 pairs', 'sports-gloves', 'baseball-gloves', 'sg_baseball_01'),
+  mkGear('sg-golf-cabretta-tour', 'Tour Cabretta Golf Glove', 'All-Weather Grip · Royal Trim', 'AAA Cabretta Leather + Perforated Knuckle Zones', 11, 'MOQ 50 pairs', 'sports-gloves', 'golf-gloves', 'sg_golf_01'),
+
+  // 07. SAFETY GEARS (6)
+  mkGear('sf-work-rigger-grey', 'Heavy-Duty Rigger Work Gloves', 'Split Cowhide Palm · Striped Cuff', 'A-Grade Split Leather + Heavy Cotton Drill Back', 4.5, 'MOQ 100 pairs', 'safety-gears', 'work-gloves', 'sf_work_01'),
+  mkGear('sf-work-canadian-gold', 'Canadian Driver Work Gloves', 'Reinforced Golden Palm & Knuckle', 'Double-Palm Cowhide + Rubberized Safety Cuff', 5.5, 'MOQ 100 pairs', 'safety-gears', 'work-gloves', 'sf_work_02'),
+  mkGear('sf-welding-gauntlet-gold', 'MIG/Stick Welding Gauntlets', '16-Inch Heat Shield · Full Leather', '1.4mm Heat-Resistant Split Cowhide + Kevlar Thread', 8, 'MOQ 50 pairs', 'safety-gears', 'welding-gloves', 'sf_welding_01'),
+  mkGear('sf-welding-mitt-rust', 'Heavy Split Welding Mitts', 'Thumb-Mit Reinforced Foundry Grade', 'High-Temp Russet Split Leather + Fleece Lining', 9, 'MOQ 50 pairs', 'safety-gears', 'welding-gloves', 'sf_welding_02'),
+  mkGear('sf-vest-hi-vis-neon', 'Hi-Vis Reflective Safety Vest', 'ANSI Class 2 · Multi-Pocket Zip', '120 GSM Fluorescent Mesh + 2" Silver Reflective Tape', 4, 'MOQ 100 pcs', 'safety-gears', 'safety-vests', 'sf_vest_01'),
+  mkGear('sf-apron-leather-weld', 'Split Leather Welding Apron', 'Full Chest Coverage · Adjustable Harness', 'Heavy-Grade Split Cowhide + Cross-Back Webbing Straps', 16, 'MOQ 30 pcs', 'safety-gears', 'safety-aprons', 'sf_apron_01'),
+
+  // 08. LEATHER GOODS (6)
+  mkGear('lg-belt-bridle-brown', 'Classic Bridle Leather Belt', 'Full-Grain Strap · Brushed Buckle', '3.8mm Vegetable-Tanned Cowhide + Alloy Roller Buckle', 10, 'MOQ 40 pcs', 'leather-goods', 'leather-belts', 'lg_belt_01'),
+  mkGear('lg-belt-casual-espresso', 'Heritage Everyday Leather Belt', 'Stitched Keeper · Matte Hardware', '100% Full-Grain Saddle Leather + Antique Steel Buckle', 11, 'MOQ 40 pcs', 'leather-goods', 'leather-belts', 'lg_belt_02'),
+  mkGear('lg-wallet-cardholder-brown', 'Slim RFID Leather Card Holder', 'Distressed Espresso · Multi-Slot', 'Pull-Up Oil-Tanned Leather + Reinforced Edge Stitch', 7, 'MOQ 50 pcs', 'leather-goods', 'leather-wallets', 'lg_wallet_01'),
+  mkGear('lg-wallet-zip-clutch-tan', 'Zip-Around Travel Leather Wallet', 'Cognac Smooth Grain · Full Organizer', 'Full-Grain Nappa Cowhide + Heavy Brass Zipper', 14, 'MOQ 40 pcs', 'leather-goods', 'leather-wallets', 'lg_wallet_02'),
+  mkGear('lg-travel-luggage-tag', 'Hand-Stitched Luggage Tag', 'Buckle Strap · Privacy Flap', 'Waxed Bridle Leather + Contrast Saddle Stitching', 5, 'MOQ 100 pcs', 'leather-goods', 'leather-travel', 'lg_travel_01'),
+  mkGear('lg-coasters-round-set', 'Round Leather Coaster Set', '4-Piece Set with Holder Stand', 'Double-Sided Bonded Full-Grain Leather + Matte Edge', 9, 'MOQ 50 sets', 'leather-goods', 'leather-coasters', 'lg_coaster_01'),
+
+  // 09. BOXING/MMA GLOVES (6)
+  mkGear('bx-boxing-crimson-white', 'Pro Sparring Boxing Gloves', 'Graphic White/Crimson · Hook & Loop', 'Full-Grain Cowhide + Multi-Layer IMF Foam Core', 22, 'MOQ 20 pairs', 'boxing-mma-gloves', 'boxing-gloves', 'bx_boxing_01'),
+  mkGear('bx-boxing-black-royal', 'Training Bag Boxing Gloves', 'Matte Black/Royal · Wrist Lock', 'Engineered Matte Leather + High-Density Shock Foam', 19, 'MOQ 20 pairs', 'boxing-mma-gloves', 'boxing-gloves', 'bx_boxing_02'),
+  mkGear('bx-boxing-orange-pro', 'Competition Punch Boxing Gloves', 'Burnt Orange/White · Thumb Lock', 'Select Cowhide Shell + Moisture-Wicking Satin Liner', 21, 'MOQ 20 pairs', 'boxing-mma-gloves', 'boxing-gloves', 'bx_boxing_03'),
+  mkGear('bx-mma-pink-combat', 'Open-Palm MMA Fight Gloves', 'Pink/Black · Pre-Curved Knuckle Pad', 'Supple Cowhide Leather + Dual Wrist Stabilization', 14, 'MOQ 25 pairs', 'boxing-mma-gloves', 'mma-gloves', 'bx_mma_01', "Women's"),
+  mkGear('bx-mma-white-grey', 'Grappling MMA Sparring Gloves', 'Arctic White/Slate · Contoured Grip', 'Premium PU/Leather Hybrid + High-Impact Gel Padding', 15, 'MOQ 25 pairs', 'boxing-mma-gloves', 'mma-gloves', 'bx_mma_02'),
+  mkGear('bx-mma-panda-pro', 'Cage Pro MMA Training Gloves', 'Black/White · Reinforced Finger Loops', 'Full-Grain Leather Palm + Thick Knuckle Protection', 16, 'MOQ 25 pairs', 'boxing-mma-gloves', 'mma-gloves', 'bx_mma_03'),
+
+  // 10. LEATHER FASHION GLOVES (6)
+  mkGear('lf-fashion-classic-black', 'Classic Lambskin Dress Gloves', 'Snap Wrist Tab · Silk Lined', 'Ultra-Soft Sheep Nappa Leather + Cashmere/Silk Lining', 17, 'MOQ 30 pairs', 'leather-fashion-gloves', 'fashion-gloves', 'lf_fashion_01'),
+  mkGear('lf-fashion-winter-shear', 'Tailored Winter Leather Gloves', 'Gathered Elastic Wrist · Warm Liner', 'Drum-Dyed Sheepskin + Thermal Fleece Interior', 16, 'MOQ 30 pairs', 'leather-fashion-gloves', 'fashion-gloves', 'lf_fashion_02'),
+  mkGear('lf-fashion-whipstitch-black', 'Artisan Stitch Dress Gloves', 'Long Cuff · Contrast Hand-Stitch', 'Fine Grain Lambskin + Soft Brushed Micro-Lining', 18, 'MOQ 30 pairs', 'leather-fashion-gloves', 'fashion-gloves', 'lf_fashion_03'),
+  mkGear('lf-driving-tan-perforated', 'Vintage Perforated Driving Gloves', 'Burnt Tan/Black · Side Zip Cuff', 'Breathable Deerskin-Finish Leather + Pin-Hole Venting', 15, 'MOQ 30 pairs', 'leather-fashion-gloves', 'driving-gloves', 'lf_driving_01'),
+  mkGear('lf-driving-espresso-knit', 'Keyhole Espresso Driving Gloves', 'Cutout Knuckle · Snap Closure', 'Supple Lambskin + Breathable Open-Back Design', 16, 'MOQ 30 pairs', 'leather-fashion-gloves', 'driving-gloves', 'lf_driving_02'),
+  mkGear('lf-driving-slate-zip', 'Executive Zip Driving Gloves', 'Charcoal Grey · Ergonomic Grip', 'Soft Aniline Sheepskin + Brass Zip Entry', 16, 'MOQ 30 pairs', 'leather-fashion-gloves', 'driving-gloves', 'lf_driving_03'),
+];
+
+// Combined product list across Hero + Storefront Catalog + Extended Showcase + Gloves & Leather Divisions
 export const ALL_PRODUCTS: ApparelProduct[] = [
   ...HERO_PRODUCTS,
   ...CATALOG_PRODUCTS,
   ...EXTENDED_PRODUCTS,
+  ...GLOVES_AND_LEATHER_PRODUCTS,
 ];
 
 // ============================================================
-// 5 MAIN CATEGORIES & 22 SUB-CATEGORIES (Exact Store Menu Match)
+// 10 MAIN CATEGORIES & 42 SUB-CATEGORIES
+// (5 new glove, safety & leather divisions first in Shop menu)
 // ============================================================
 export const MAIN_CATEGORIES: MainCategory[] = [
   {
-    id: 'jackets',
+    id: 'sports-gloves',
     indexLabel: '01',
+    name: 'SPORTS GLOVES',
+    shortName: 'Sports Gloves',
+    description:
+      'Match-grade goalkeeper gloves, gel cycling gloves, gym fitness grips, cabretta batting gloves, and tour golf gloves.',
+    previewProductId: 'sg-goalkeeper-pro-black',
+  },
+  {
+    id: 'safety-gears',
+    indexLabel: '02',
+    name: 'SAFETY GEARS',
+    shortName: 'Safety Gears',
+    description:
+      'Industrial rigger and driver work gloves, heat-shield welding gauntlets & mitts, hi-vis safety vests, and leather welding aprons.',
+    previewProductId: 'sf-work-rigger-grey',
+  },
+  {
+    id: 'leather-goods',
+    indexLabel: '03',
+    name: 'LEATHER GOODS',
+    shortName: 'Leather Goods',
+    description:
+      'Full-grain bridle leather belts, slim RFID card holders, zip travel wallets, hand-stitched luggage tags, and leather coasters.',
+    previewProductId: 'lg-belt-bridle-brown',
+  },
+  {
+    id: 'boxing-mma-gloves',
+    indexLabel: '04',
+    name: 'BOXING/MMA GLOVES',
+    shortName: 'Boxing & MMA',
+    description:
+      'Pro sparring and bag boxing gloves plus open-palm grappling MMA fight gloves built with high-density shock protection.',
+    previewProductId: 'bx-boxing-crimson-white',
+  },
+  {
+    id: 'leather-fashion-gloves',
+    indexLabel: '05',
+    name: 'LEATHER FASHION GLOVES',
+    shortName: 'Leather Fashion',
+    description:
+      'Tailored sheepskin dress gloves, lined winter leather gloves, and perforated vintage driving gloves with custom branding.',
+    previewProductId: 'lf-fashion-classic-black',
+  },
+  {
+    id: 'jackets',
+    indexLabel: '06',
     name: 'JACKETS',
     shortName: 'Jackets',
     description:
@@ -4651,7 +4780,7 @@ export const MAIN_CATEGORIES: MainCategory[] = [
   },
   {
     id: 'casual-wear',
-    indexLabel: '02',
+    indexLabel: '07',
     name: 'CASUAL WEAR',
     shortName: 'Casual Wear',
     description:
@@ -4660,7 +4789,7 @@ export const MAIN_CATEGORIES: MainCategory[] = [
   },
   {
     id: 'fitness-apparel',
-    indexLabel: '03',
+    indexLabel: '08',
     name: 'FITNESS APPAREL',
     shortName: 'Fitness Apparel',
     description:
@@ -4669,7 +4798,7 @@ export const MAIN_CATEGORIES: MainCategory[] = [
   },
   {
     id: 'sportswear',
-    indexLabel: '04',
+    indexLabel: '09',
     name: 'SPORTSWEAR',
     shortName: 'Sportswear',
     description:
@@ -4678,7 +4807,7 @@ export const MAIN_CATEGORIES: MainCategory[] = [
   },
   {
     id: 'ready-to-ship',
-    indexLabel: '05',
+    indexLabel: '10',
     name: 'READY TO SHIP - ADD CUSTOM LOGO',
     shortName: 'Ready To Ship',
     description:
@@ -4878,6 +5007,135 @@ export const SUB_CATEGORIES: SubCategory[] = [
     name: 'Varsity Team Jackets',
     description: 'In-stock melton wool & grain sleeve team jackets ready for DTF or patches.',
     previewProductId: 'rts-burgundy-camel-team',
+  },
+
+  // 06. SPORTS GLOVES (5)
+  {
+    id: 'goalkeeper-gloves',
+    mainCategoryId: 'sports-gloves',
+    name: 'Goalkeeper Gloves',
+    description: '4mm contact latex palms with double wrist straps and optional finger-save spines.',
+    previewProductId: 'sg-goalkeeper-pro-black',
+  },
+  {
+    id: 'cycling-gloves',
+    mainCategoryId: 'sports-gloves',
+    name: 'Cycling Gloves',
+    description: 'Gel-padded half-finger cycling gloves built for shock absorption and grip.',
+    previewProductId: 'sg-cycling-half-finger',
+  },
+  {
+    id: 'fitness-gloves',
+    mainCategoryId: 'sports-gloves',
+    name: 'Fitness Gloves',
+    description: 'Breathable weightlifting and gym training gloves with reinforced microfiber palms.',
+    previewProductId: 'sg-fitness-pink-training',
+  },
+  {
+    id: 'baseball-gloves',
+    mainCategoryId: 'sports-gloves',
+    name: 'Baseball Gloves',
+    description: 'Oil-tanned full-grain steerhide baseball fielding mitts with hand-laced pockets.',
+    previewProductId: 'sg-baseball-fielders-mitt',
+  },
+  {
+    id: 'golf-gloves',
+    mainCategoryId: 'sports-gloves',
+    name: 'Golf Gloves',
+    description: 'AAA cabretta leather golf gloves engineered for breathable tour-level feel.',
+    previewProductId: 'sg-golf-cabretta-tour',
+  },
+
+  // 07. SAFETY GEARS (4)
+  {
+    id: 'work-gloves',
+    mainCategoryId: 'safety-gears',
+    name: 'Work Gloves',
+    description: 'Heavy-duty split cowhide rigger and driver gloves with reinforced cuffs.',
+    previewProductId: 'sf-work-rigger-grey',
+  },
+  {
+    id: 'welding-gloves',
+    mainCategoryId: 'safety-gears',
+    name: 'Welding Gloves',
+    description: 'Heat-resistant 16-inch gauntlets and foundry welding mitts stitched with Kevlar thread.',
+    previewProductId: 'sf-welding-gauntlet-gold',
+  },
+  {
+    id: 'safety-vests',
+    mainCategoryId: 'safety-gears',
+    name: 'Safety Vests',
+    description: 'High-visibility reflective mesh vests for construction, logistics, and roadwork teams.',
+    previewProductId: 'sf-vest-hi-vis-neon',
+  },
+  {
+    id: 'safety-aprons',
+    mainCategoryId: 'safety-gears',
+    name: 'Safety Aprons',
+    description: 'Heavy-grade split leather welding aprons with adjustable cross-back straps.',
+    previewProductId: 'sf-apron-leather-weld',
+  },
+
+  // 08. LEATHER GOODS (4)
+  {
+    id: 'leather-belts',
+    mainCategoryId: 'leather-goods',
+    name: 'Leather Belts',
+    description: 'Full-grain vegetable-tanned leather belts paired with brushed metal roller buckles.',
+    previewProductId: 'lg-belt-bridle-brown',
+  },
+  {
+    id: 'leather-wallets',
+    mainCategoryId: 'leather-goods',
+    name: 'Wallets & Card Holders',
+    description: 'Oil-tanned RFID card holders and full-grain zip-around travel wallets.',
+    previewProductId: 'lg-wallet-cardholder-brown',
+  },
+  {
+    id: 'leather-travel',
+    mainCategoryId: 'leather-goods',
+    name: 'Travel Accessories',
+    description: 'Hand-stitched bridle leather luggage tags and travel accessories built to last.',
+    previewProductId: 'lg-travel-luggage-tag',
+  },
+  {
+    id: 'leather-coasters',
+    mainCategoryId: 'leather-goods',
+    name: 'Leather Coasters',
+    description: '4-piece full-grain leather coaster sets with custom embossed branding options.',
+    previewProductId: 'lg-coasters-round-set',
+  },
+
+  // 09. BOXING/MMA GLOVES (2)
+  {
+    id: 'boxing-gloves',
+    mainCategoryId: 'boxing-mma-gloves',
+    name: 'Boxing Gloves',
+    description: 'Pro sparring, heavy bag, and competition boxing gloves with multi-layer foam.',
+    previewProductId: 'bx-boxing-crimson-white',
+  },
+  {
+    id: 'mma-gloves',
+    mainCategoryId: 'boxing-mma-gloves',
+    name: 'MMA Gloves',
+    description: 'Open-palm grappling and sparring MMA gloves with locked wrist support.',
+    previewProductId: 'bx-mma-pink-combat',
+  },
+
+  // 10. LEATHER FASHION GLOVES (2)
+  {
+    id: 'fashion-gloves',
+    mainCategoryId: 'leather-fashion-gloves',
+    name: 'Fashion Gloves',
+    description: 'Classic sheepskin and winter-lined leather dress gloves with refined stitching.',
+    previewProductId: 'lf-fashion-classic-black',
+  },
+  {
+    id: 'driving-gloves',
+    mainCategoryId: 'leather-fashion-gloves',
+    name: 'Driving Gloves',
+    description: 'Perforated tan, keyhole espresso, and executive zip leather driving gloves.',
+    previewProductId: 'lf-driving-tan-perforated',
   },
 ];
 

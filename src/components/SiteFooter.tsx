@@ -127,7 +127,7 @@ export function SiteFooter({
             <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#f5c542]">
               Shop
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {MAIN_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <button
@@ -139,7 +139,7 @@ export function SiteFooter({
                   </button>
                 </li>
               ))}
-              <li>
+              <li className="col-span-2 pt-1">
                 <button
                   type="button"
                   onClick={onSelectWholesale}
