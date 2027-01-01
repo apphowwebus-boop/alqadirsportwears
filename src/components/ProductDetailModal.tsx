@@ -593,7 +593,7 @@ export function ProductDetailModal({
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-500">
                   {quote.discountPct > 0
                     ? `Volume Rate (${quote.activeTier.label} ${quote.unitLabelPlural})`
-                    : `Custom Rate (${product.moq})`}
+                    : `Custom Rate (${quote.activeTier.label} ${quote.unitLabelPlural} · +10%)`}
                 </p>
                 <div className="mt-0.5 flex items-baseline gap-2">
                   <span className="font-display text-3xl font-extrabold text-[#0f1012] tabular-nums leading-none">
@@ -657,7 +657,7 @@ export function ProductDetailModal({
                   Max {quote.maxDiscountPct}% off floor
                 </span>
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                 {quote.tiers.map((tier) => {
                   const isActive = quote.activeTier.minQty === tier.minQty;
                   return (

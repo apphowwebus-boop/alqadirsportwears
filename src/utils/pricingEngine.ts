@@ -37,11 +37,12 @@ const TIGHT_MARGIN_SUBCATEGORIES = new Set([
 export function parseMoqNumber(moq: string): number {
   if (!moq || /no\s*moq/i.test(moq)) return 1;
   const match = moq.match(/(\d+)/);
-  return match ? Math.max(1, Number(match[1])) : 25;
+  return match ? Math.max(1, Number(match[1])) : 1;
 }
 
 export function getUnitLabel(moq: string): { singular: string; plural: string } {
   const lower = (moq || '').toLowerCase();
+  if (lower.includes('pair')) return { singular: 'pair', plural: 'pairs' };
   if (lower.includes('suit')) return { singular: 'suit', plural: 'suits' };
   if (lower.includes('set')) return { singular: 'set', plural: 'sets' };
   if (lower.includes('kit')) return { singular: 'kit', plural: 'kits' };
@@ -58,75 +59,47 @@ function buildRangeLabel(minQty: number, maxQty: number | null): string {
 }
 
 /**
- * Generates MOQ-aware volume discount tiers with a strict hard floor cap.
- * Unit price drops as quantity rises, then stops permanently at the final tier
- * so discounts never erode below sustainable manufacturing margins.
+ * Generates unified volume discount tiers starting at 1–20 (+10% small-order rate
+ * above the catalog base price) and stepping down smoothly through 500+.
  */
 export function getVolumeTiers(
   product: Pick<ApparelProduct, 'price' | 'moq' | 'subCategoryId'>
 ): VolumeTier[] {
   const base = Math.max(0, Number(product.price) || 0);
-  const moq = parseMoqNumber(product.moq);
+  const startRate = roundPrice(base * 1.1);
   const isTightMargin = TIGHT_MARGIN_SUBCATEGORIES.has(product.subCategoryId);
 
-  let rawBands: Array<{ minQty: number; maxQty: number | null; discountPct: number }>;
-
-  if (isTightMargin) {
-    // Full-grain leather jackets & CE motorbike suits: capped strictly at 20% max off
-    rawBands = [
-      { minQty: Math.min(moq, 10), maxQty: 19, discountPct: 0 },
-      { minQty: 20, maxQty: 49, discountPct: 6 },
-      { minQty: 50, maxQty: 99, discountPct: 11 },
-      { minQty: 100, maxQty: 199, discountPct: 16 },
-      { minQty: 200, maxQty: null, discountPct: 20 },
-    ];
-  } else if (moq <= 1) {
-    // Ready-to-ship express stock: starts at 1 pc, capped strictly at 25% max off
-    rawBands = [
-      { minQty: 1, maxQty: 9, discountPct: 0 },
-      { minQty: 10, maxQty: 24, discountPct: 5 },
-      { minQty: 25, maxQty: 49, discountPct: 10 },
-      { minQty: 50, maxQty: 99, discountPct: 15 },
-      { minQty: 100, maxQty: 249, discountPct: 20 },
-      { minQty: 250, maxQty: null, discountPct: 25 },
-    ];
-  } else if (moq <= 20) {
-    // Low-MOQ varsity, judo, baseball, soccer, basketball, denim, carry-on: capped at 24% max off
-    rawBands = [
-      { minQty: moq, maxQty: 49, discountPct: 0 },
-      { minQty: 50, maxQty: 99, discountPct: 7 },
-      { minQty: 100, maxQty: 199, discountPct: 13 },
-      { minQty: 200, maxQty: 399, discountPct: 19 },
-      { minQty: 400, maxQty: null, discountPct: 24 },
-    ];
-  } else if (moq <= 30) {
-    // Mid-MOQ hoodies, tracksuits, puffers, bombers, windbreakers, sets, leggings, bras: capped at 24% max off
-    rawBands = [
-      { minQty: moq, maxQty: 49, discountPct: 0 },
-      { minQty: 50, maxQty: 99, discountPct: 6 },
-      { minQty: 100, maxQty: 249, discountPct: 12 },
-      { minQty: 250, maxQty: 499, discountPct: 18 },
-      { minQty: 500, maxQty: null, discountPct: 24 },
-    ];
-  } else {
-    // High-MOQ essentials (tees, tanks, polos, caps, beanies, shorts): capped at 25% max off
-    rawBands = [
-      { minQty: moq, maxQty: 99, discountPct: 0 },
-      { minQty: 100, maxQty: 249, discountPct: 7 },
-      { minQty: 250, maxQty: 499, discountPct: 14 },
-      { minQty: 500, maxQty: 999, discountPct: 20 },
-      { minQty: 1000, maxQty: null, discountPct: 25 },
-    ];
-  }
+  // Multiplier relative to catalog base price; discountPct is calculated vs the 1–20 startRate.
+  const rawBands: Array<{ minQty: number; maxQty: number | null; mult: number }> = isTightMargin
+    ? [
+        { minQty: 1, maxQty: 20, mult: 1.1 },
+        { minQty: 21, maxQty: 49, mult: 1.0 },
+        { minQty: 50, maxQty: 99, mult: 0.94 },
+        { minQty: 100, maxQty: 249, mult: 0.89 },
+        { minQty: 250, maxQty: 499, mult: 0.84 },
+        { minQty: 500, maxQty: null, mult: 0.8 },
+      ]
+    : [
+        { minQty: 1, maxQty: 20, mult: 1.1 },
+        { minQty: 21, maxQty: 49, mult: 1.0 },
+        { minQty: 50, maxQty: 99, mult: 0.94 },
+        { minQty: 100, maxQty: 249, mult: 0.88 },
+        { minQty: 250, maxQty: 499, mult: 0.82 },
+        { minQty: 500, maxQty: null, mult: 0.76 },
+      ];
 
   return rawBands.map((band, idx) => {
     const isFloorCap = idx === rawBands.length - 1;
-    const discounted = roundPrice(base * (1 - band.discountPct / 100));
+    const unitPrice = roundPrice(base * band.mult);
+    const discountPct =
+      idx === 0 || startRate <= 0
+        ? 0
+        : Math.max(0, Math.round((1 - unitPrice / startRate) * 100));
     return {
       minQty: band.minQty,
       maxQty: band.maxQty,
-      discountPct: band.discountPct,
-      unitPrice: discounted,
+      discountPct,
+      unitPrice,
       label: buildRangeLabel(band.minQty, band.maxQty),
       isFloorCap,
     };
@@ -142,13 +115,13 @@ export function calculateBulkQuote(
   rawQuantity: number
 ): BulkQuote {
   const quantity = Math.max(1, Math.floor(Number(rawQuantity) || 1));
-  const baseUnitPrice = roundPrice(Math.max(0, Number(product.price) || 0));
-  const moqNumber = parseMoqNumber(product.moq);
   const { singular: unitLabel, plural: unitLabelPlural } = getUnitLabel(product.moq);
   const tiers = getVolumeTiers(product);
+  const baseUnitPrice = tiers[0].unitPrice; // 1–20 rate (+10% over catalog price)
   const floorTier = tiers[tiers.length - 1];
   const floorPrice = floorTier.unitPrice;
   const maxDiscountPct = floorTier.discountPct;
+  const moqNumber = 1;
 
   let activeTier = tiers[0];
   let activeIdx = 0;
@@ -171,7 +144,7 @@ export function calculateBulkQuote(
   const unitPrice = Math.max(floorPrice, activeTier.unitPrice);
   const discountPct = activeTier.discountPct;
   const isAtFloor = quantity >= floorTier.minQty;
-  const isBelowMoq = moqNumber > 1 && quantity < moqNumber;
+  const isBelowMoq = false;
   const nextTier = activeIdx < tiers.length - 1 ? tiers[activeIdx + 1] : null;
   const unitsToNextTier = nextTier ? Math.max(0, nextTier.minQty - quantity) : 0;
   const savingsPerUnit = roundPrice(Math.max(0, baseUnitPrice - unitPrice));

@@ -90,7 +90,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
     subtitle: 'Melton wool body · Full-grain leather sleeves · 8 customizable parts',
     fabricSpec: '24oz Wool Body / Leather Sleeves',
     basePrice: 28,
-    moq: 'MOQ 10 pcs',
+    moq: 'MOQ 1–20 pcs',
     parts: [
       { id: 'body', label: 'Body Panel', materialNote: '24oz Melton Wool', defaultColor: '#182644' },
       { id: 'left_sleeve', label: 'Left Sleeve', materialNote: 'Leather Finish', defaultColor: '#f7f7f4' },
@@ -267,7 +267,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
       fit: 'Unisex',
       fabricSpec: '24oz Wool Body / Leather Sleeves',
       price: 28,
-      moq: 'MOQ 10 pcs',
+      moq: 'MOQ 1–20 pcs',
       defaultColorId: 'custom',
       colors: [{ id: 'custom', name: 'Custom Multi-Part', hex: '#182644', targetHue: 220, targetSat: 0.5, lightnessGain: 1 }],
       productCrop: {
@@ -286,7 +286,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
     subtitle: 'Drop-shoulder boxy silhouette · Front & Back studio views',
     fabricSpec: '280 GSM Combed Ring-Spun Cotton',
     basePrice: 8.5,
-    moq: 'MOQ 25 pcs',
+    moq: 'MOQ 1–20 pcs',
     parts: [
       { id: 'body', label: 'Garment Body', materialNote: '280 GSM Heavy Cotton', defaultColor: '#14171c' },
     ],
@@ -323,7 +323,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
       fit: 'Unisex',
       fabricSpec: '280 GSM Combed Ring-Spun Cotton',
       price: 8.5,
-      moq: 'MOQ 25 pcs',
+      moq: 'MOQ 1–20 pcs',
       defaultColorId: 'custom',
       colors: [{ id: 'custom', name: 'Custom Colorway', hex: '#14171c', targetHue: 0, targetSat: 0, lightnessGain: 1 }],
       productCrop: {
@@ -342,7 +342,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
     subtitle: 'Brushed loopback fleece · Front & Back studio views',
     fabricSpec: '420 GSM French Terry Fleece',
     basePrice: 14.5,
-    moq: 'MOQ 20 pcs',
+    moq: 'MOQ 1–20 pcs',
     parts: [
       { id: 'body', label: 'Garment Body', materialNote: '420 GSM Brushed Fleece', defaultColor: '#184734' },
     ],
@@ -379,7 +379,7 @@ export const STUDIO_PRODUCTS: StudioProductDef[] = [
       fit: 'Unisex',
       fabricSpec: '420 GSM French Terry Fleece',
       price: 14.5,
-      moq: 'MOQ 20 pcs',
+      moq: 'MOQ 1–20 pcs',
       defaultColorId: 'custom',
       colors: [{ id: 'custom', name: 'Custom Colorway', hex: '#184734', targetHue: 150, targetSat: 0.5, lightnessGain: 1 }],
       productCrop: {
